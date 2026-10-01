@@ -5,6 +5,9 @@ import defaultTheme from "tailwindcss/defaultTheme";
  * LOOP's design tokens. The look follows Intercom's product design: a warm cream page,
  * white surfaces that lift off it, charcoal type and buttons, and thin warm borders
  * instead of shadows. Orange is kept for one job only, marking things the AI model does.
+ *
+ * The layout follows Chattermill: serif page titles, small capital panel titles with the
+ * period on the right, and AI answers set in a tinted summary box.
  */
 const config: Config = {
   content: [
@@ -30,6 +33,7 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-sans)", ...defaultTheme.fontFamily.sans],
         mono: ["var(--font-mono)", ...defaultTheme.fontFamily.mono],
+        display: ["var(--font-display)", "Georgia", ...defaultTheme.fontFamily.serif],
       },
       letterSpacing: {
         display: "-0.02em",
