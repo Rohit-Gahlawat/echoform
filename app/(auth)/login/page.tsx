@@ -37,7 +37,7 @@ export default function LoginPage() {
     <Card>
       <CardBody className="space-y-5 p-6">
         <div>
-          <h1 className="text-xl font-medium tracking-display text-ink">Sign in</h1>
+          <h1 className="font-display text-[28px] font-normal leading-tight tracking-[-0.01em] text-ink">Sign in</h1>
           <p className="mt-1 text-sm text-ink-subtle">Welcome back.</p>
         </div>
 
