@@ -62,9 +62,14 @@ export function ThemeTable({
         </tr>
       </thead>
       <tbody>
-        {themes.map((theme) => (
+        {themes.map((theme, index) => (
           <tr key={theme.id}>
             <Td>
+              <div className="flex items-start gap-3">
+              <span className="mt-1.5 grid h-6 min-w-[30px] place-items-center rounded-md border border-hairline px-1 text-xs font-medium tabular-nums text-ink-muted">
+                #{index + 1}
+              </span>
+              <div>
               <Link
                 href={inboxHref(theme.id, filters)}
                 className="flex items-center gap-2 py-1.5 font-medium text-ink underline decoration-hairline-strong underline-offset-4 hover:decoration-ink"
@@ -83,6 +88,8 @@ export function ThemeTable({
                   </Badge>
                 </span>
               ) : null}
+              </div>
+              </div>
             </Td>
 
             <Td className="text-right tabular-nums">{formatCount(theme.total)}</Td>

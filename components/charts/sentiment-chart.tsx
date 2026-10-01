@@ -133,8 +133,15 @@ export function SentimentChart({ breakdown }: { breakdown: SentimentBreakdown })
   const half = Math.max(1, Math.round(bound / 2));
   const ticks = [-bound, -half, 0, half, bound];
 
+  // Positive share minus negative share, in points. -100 is all negative, +100 all positive.
+  const net = Math.round(((positive - negative) / breakdown.classified) * 100);
+
   return (
     <div>
+      <p className="mb-2 flex items-baseline justify-end gap-2 text-sm">
+        <span className="text-ink-muted">Net sentiment</span>
+        <span className="font-semibold tabular-nums text-ink">{net > 0 ? `+${net}` : net}</span>
+      </p>
       <ResponsiveContainer width="100%" height={110}>
         <BarChart
           accessibilityLayer

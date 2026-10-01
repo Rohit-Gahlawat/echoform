@@ -13,7 +13,7 @@ import {
 import { EmptyState } from "@/components/ui/states";
 import type { ThemeBreakdown } from "@/app/api/insights/_aggregate";
 import { TooltipBox } from "./chrome";
-import { CHART_AXIS, CHART_GRID, CHART_INK, CHART_MUTED, formatCount, formatPercent, SERIES } from "./theme";
+import { CHART_AXIS, CHART_GRID, CHART_INK, CHART_MUTED, formatCount, formatPercent, SERIES_SOFT } from "./theme";
 
 /**
  * Top themes.
@@ -107,7 +107,7 @@ export function ThemesChart({ breakdown }: { breakdown: ThemeBreakdown }) {
                   rows={[
                     {
                       key: "count",
-                      color: SERIES,
+                      color: SERIES_SOFT,
                       value: row.shareLabel
                         ? `${row.countLabel} (${row.shareLabel})`
                         : row.countLabel,
@@ -122,7 +122,7 @@ export function ThemesChart({ breakdown }: { breakdown: ThemeBreakdown }) {
           <Bar
             dataKey="count"
             name="Items"
-            fill={SERIES}
+            fill={SERIES_SOFT}
             barSize={BAR_THICKNESS}
             // Rounded at the data end, square where it meets the baseline.
             radius={[0, 4, 4, 0]}

@@ -32,7 +32,10 @@ export const CHART_INK = "#5f5e5b";
  * is plotted. Colouring bars by their own value would spend the identity channel
  * re-encoding what bar length already shows.
  */
-export const SERIES = "#2a78d6";
+export const SERIES = "#3b3a37";
+
+/** Lighter bars for ranked counts, where the number printed at the end of each bar carries the value. Still 3:1 against white. */
+export const SERIES_SOFT = "#958f85";
 
 /**
  * Sentiment is an ordered scale, not a set of names, so it takes the diverging
