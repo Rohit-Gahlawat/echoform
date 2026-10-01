@@ -15,7 +15,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <div className="min-h-screen">
       <Nav name={principal.name} role={principal.role} workspace={workspace?.name ?? "Workspace"} />
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">{children}</main>
+      <main id="main" className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-10">
+        {children}
+      </main>
     </div>
   );
 }
