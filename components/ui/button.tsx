@@ -1,20 +1,21 @@
 import { cn } from "@/lib/cn";
 import type { ButtonHTMLAttributes } from "react";
 
-type Variant = "primary" | "secondary" | "ghost" | "danger";
+/** `ai` is orange and marks an action that calls the model. Use it for nothing else. */
+type Variant = "primary" | "secondary" | "ghost" | "danger" | "ai";
 type Size = "sm" | "md";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-indigo-600 text-white hover:bg-indigo-700 disabled:bg-indigo-300",
-  secondary:
-    "bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 disabled:text-slate-400",
-  ghost: "text-slate-600 hover:bg-slate-100 disabled:text-slate-400",
-  danger: "bg-red-600 text-white hover:bg-red-700 disabled:bg-red-300",
+  primary: "bg-ink text-white hover:bg-ink-hover",
+  secondary: "border border-hairline-strong bg-surface text-ink hover:border-ink hover:bg-canvas",
+  ghost: "text-ink-muted hover:bg-surface-2 hover:text-ink",
+  danger: "bg-red-700 text-white hover:bg-red-800",
+  ai: "bg-ai text-white hover:bg-ai-hover",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-8 px-3 text-sm",
-  md: "h-10 px-4 text-sm",
+  sm: "h-9 px-3.5 text-sm",
+  md: "h-10 px-[18px] text-[15px]",
 };
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -26,9 +27,10 @@ export function Button({ variant = "primary", size = "md", className, ...props }
   return (
     <button
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors",
-        "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600",
-        "disabled:cursor-not-allowed",
+        "inline-flex select-none items-center justify-center gap-2 rounded-lg font-medium",
+        "transition-[background-color,border-color,color,transform] duration-150 active:translate-y-px",
+        "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
+        "disabled:pointer-events-none disabled:opacity-45",
         variants[variant],
         sizes[size],
         className,
