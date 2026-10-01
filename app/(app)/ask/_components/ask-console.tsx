@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/input";
@@ -50,30 +51,89 @@ const DATE = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
-function FeedbackCitation({ item, index }: { item: RetrievedFeedback; index?: number }) {
+/** A small orange spark marks anything the model wrote. */
+function Spark() {
   return (
-    <li className="rounded-md border border-hairline bg-canvas px-3 py-2">
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-subtle">
-        {index === undefined ? null : (
-          <span className="font-semibold text-ink-muted">{index}.</span>
-        )}
-        <span>{DATE.format(new Date(item.createdAt))}</span>
-        <span aria-hidden>&middot;</span>
-        <span>{item.channel}</span>
-        {item.customerLabel ? (
-          <>
-            <span aria-hidden>&middot;</span>
-            <span>{item.customerLabel}</span>
-          </>
-        ) : null}
-        <span aria-hidden>&middot;</span>
-        <span title="Cosine similarity to the question">
-          {(item.similarity * 100).toFixed(0)}% match
+    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" className="shrink-0">
+      <path d="M8 1C8.5 5 11 7.5 15 8C11 8.5 8.5 11 8 15C7.5 11 5 8.5 1 8C5 7.5 7.5 5 8 1Z" fill="#d14500" />
+    </svg>
+  );
+}
+
+const SPLIT = [
+  { key: "POS", label: "Positive", bar: "bg-emerald-300", dot: "bg-emerald-400" },
+  { key: "NEU", label: "Neutral", bar: "bg-stone-300", dot: "bg-stone-400" },
+  { key: "NEG", label: "Negative", bar: "bg-rose-300", dot: "bg-rose-400" },
+] as const;
+
+/** How the cited feedback splits by sentiment, with a net score from -100 to +100. */
+function SentimentSplit({ items }: { items: RetrievedFeedback[] }) {
+  const tagged = items.filter((item) => item.sentiment !== null);
+  if (tagged.length === 0) return null;
+
+  const count = (key: (typeof SPLIT)[number]["key"]) => tagged.filter((item) => item.sentiment === key).length;
+  const share = (n: number) => Math.round((n / tagged.length) * 100);
+  const net = share(count("POS")) - share(count("NEG"));
+  const summary = SPLIT.map((s) => `${s.label} ${share(count(s.key))}%`).join(", ");
+
+  return (
+    <div>
+      <div className="flex flex-wrap items-baseline justify-between gap-2 text-[13px]">
+        <span className="font-medium text-ink">Sentiment of the cited feedback</span>
+        <span className="text-ink-muted">
+          Net sentiment <span className="font-semibold tabular-nums text-ink">{net > 0 ? `+${net}` : net}</span>
         </span>
       </div>
-      <p className="mt-1 text-sm text-ink">{item.content}</p>
-      <p className="mt-1 font-mono text-[11px] text-ink-faint">{item.id}</p>
-    </li>
+      <div className="mt-2 flex h-1.5 overflow-hidden rounded-full bg-surface-2" role="img" aria-label={summary}>
+        {SPLIT.map((s) => {
+          const n = count(s.key);
+          return n ? <span key={s.key} className={s.bar} style={{ width: `${(n / tagged.length) * 100}%` }} /> : null;
+        })}
+      </div>
+      <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-muted">
+        {SPLIT.map((s) => (
+          <li key={s.key} className="flex items-center gap-1.5">
+            <span aria-hidden="true" className={cn("h-2 w-2 rounded-full", s.dot)} />
+            {s.label} <span className="font-semibold tabular-nums text-ink">{share(count(s.key))}%</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Feedback rows in a small ranked table: rank, the words, where it came from, and how close it was. */
+function FeedbackTable({ items, ranked }: { items: RetrievedFeedback[]; ranked: boolean }) {
+  return (
+    <div className="overflow-hidden rounded-xl border border-hairline">
+      <div className="grid grid-cols-[40px_minmax(0,1fr)_auto] gap-3 border-b border-hairline bg-canvas/70 px-4 py-2 text-[12px] font-medium text-ink-muted">
+        <span>#</span>
+        <span>Feedback</span>
+        <span className="text-right">Match</span>
+      </div>
+      <ol>
+        {items.map((item, index) => (
+          <li
+            key={item.id}
+            data-feedback-id={item.id}
+            className="grid grid-cols-[40px_minmax(0,1fr)_auto] gap-3 border-b border-hairline-soft px-4 py-3 last:border-b-0"
+          >
+            <span className="mt-0.5 grid h-6 w-[34px] place-items-center rounded-md border border-hairline text-xs font-medium tabular-nums text-ink-muted">
+              {ranked ? `#${index + 1}` : "·"}
+            </span>
+            <div className="min-w-0">
+              <p className="text-sm leading-relaxed text-ink">{item.content}</p>
+              <p className="mt-1 text-xs text-ink-subtle">
+                {[DATE.format(new Date(item.createdAt)), item.channel, item.customerLabel].filter(Boolean).join(" · ")}
+              </p>
+            </div>
+            <span className="text-right text-sm tabular-nums text-ink-muted" title="How close this item is in meaning to the question">
+              {(item.similarity * 100).toFixed(0)}%
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
@@ -83,34 +143,36 @@ function AnswerBlock({ answer }: { answer: AskAnswer }) {
   const others = answer.considered.filter((item) => !citedIds.has(item.id));
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2">
-        {answer.answered ? (
-          <Badge tone="positive">Answered from {answer.citations.length} items</Badge>
-        ) : (
-          <Badge tone="warning">Not in the data</Badge>
-        )}
+    <div className="space-y-5">
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-ink-muted">
+        <Spark />
+        <span>All feedback in this workspace</span>
+        <span aria-hidden="true">·</span>
+        <span>{answer.considered.length} closest items read</span>
+        <span aria-hidden="true">·</span>
+        <span>{answer.citations.length} cited</span>
         {answer.needsIndex ? <Badge tone="info">Index not built</Badge> : null}
+      </p>
+
+      <div className={cn("rounded-xl border px-4 py-3.5", answer.answered ? "border-ai/20 bg-ai-soft" : "border-hairline bg-canvas")}>
+        <p className={cn("text-[12px] font-semibold uppercase tracking-[0.06em]", answer.answered ? "text-ai-ink" : "text-ink-muted")}>
+          {answer.answered ? "In short" : "Not in the data"}
+        </p>
+        <p className="mt-1.5 whitespace-pre-line text-[15px] leading-relaxed text-ink">{answer.answer}</p>
       </div>
 
-      <p className="whitespace-pre-line text-sm leading-relaxed text-ink">{answer.answer}</p>
-
       {answer.note ? (
-        <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
-          {answer.note}
-        </p>
+        <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">{answer.note}</p>
       ) : null}
+
+      <SentimentSplit items={answer.citations} />
 
       {answer.citations.length > 0 ? (
         <div>
-          <h4 className="text-xs font-semibold uppercase tracking-wide text-ink-subtle">
-            Feedback this answer is based on
+          <h4 className="mb-2 text-[13px] font-medium text-ink">
+            Feedback behind this answer <span className="font-normal text-ink-muted">(by match)</span>
           </h4>
-          <ul className="mt-2 space-y-2">
-            {answer.citations.map((item, index) => (
-              <FeedbackCitation key={item.id} item={item} index={index + 1} />
-            ))}
-          </ul>
+          <FeedbackTable items={answer.citations} ranked />
         </div>
       ) : null}
 
@@ -122,14 +184,13 @@ function AnswerBlock({ answer }: { answer: AskAnswer }) {
             className="text-sm font-medium text-ink underline decoration-hairline-strong underline-offset-4 hover:decoration-ink"
             aria-expanded={showAll}
           >
-            {showAll ? "Hide" : "Show"} the other {others.length} items that were searched
+            {showAll ? "Hide" : "Show"} the {others.length === 1 ? "other item" : `other ${others.length} items`} that{" "}
+            {others.length === 1 ? "was" : "were"} read but not cited
           </button>
           {showAll ? (
-            <ul className="mt-2 space-y-2">
-              {others.map((item) => (
-                <FeedbackCitation key={item.id} item={item} />
-              ))}
-            </ul>
+            <div className="mt-2">
+              <FeedbackTable items={others} ranked={false} />
+            </div>
           ) : null}
         </div>
       ) : null}
@@ -335,12 +396,16 @@ export function AskConsole({
 
         {turns.map((turn) => (
           <Card key={turn.id}>
-            <CardHeader title={turn.question} />
-            <CardBody>
+            <CardBody className="space-y-5">
+              <div className="flex justify-end">
+                <p className="max-w-[85%] rounded-2xl rounded-br-md bg-surface-2 px-4 py-2.5 text-[15px] text-ink">
+                  {turn.question}
+                </p>
+              </div>
               {turn.state === "pending" ? (
-                <div className="flex items-center gap-2 text-sm text-ink-subtle">
+                <div className="flex items-center gap-2 text-sm text-ink-muted">
                   <Spinner />
-                  Retrieving the closest feedback and reading it.
+                  Reading the closest feedback…
                 </div>
               ) : null}
               {turn.state === "failed" ? (
