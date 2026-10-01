@@ -109,8 +109,9 @@ function advance(date: Date, bucket: Bucket): Date {
  * be two thousand unreadable points.
  */
 export function resolveBucket(requested: BucketInput, spanDays: number): Bucket {
-  // A quarter of daily points still reads as a shape; a year of them is a smear.
-  const automatic: Bucket = spanDays <= 92 ? "day" : spanDays <= 400 ? "week" : "month";
+  // Six weeks of daily points still reads as a shape. Past that, a few items a day
+  // make a jagged line, so the chart steps up to weeks, then to months.
+  const automatic: Bucket = spanDays <= 45 ? "day" : spanDays <= 400 ? "week" : "month";
   if (requested === "auto") return automatic;
   return COARSENESS.indexOf(requested) > COARSENESS.indexOf(automatic) ? requested : automatic;
 }

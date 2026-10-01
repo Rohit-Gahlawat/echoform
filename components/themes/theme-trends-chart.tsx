@@ -33,9 +33,6 @@ import type { ThemeTrend, TrendSeries } from "@/app/api/themes/_trends";
  * week reads as a trough rather than as a straight line drawn across it.
  */
 
-/** Roughly this many x-axis ticks, whatever the bucket count, so labels never collide. */
-const TARGET_TICKS = 8;
-
 const BUCKET_NOUN = { day: "day", week: "week", month: "month" } as const;
 
 type Row = Record<string, string | number>;
@@ -68,7 +65,6 @@ export function ThemeTrendsChart({
     return row;
   });
 
-  const tickInterval = Math.max(0, Math.ceil(series.points.length / TARGET_TICKS) - 1);
   const noun = BUCKET_NOUN[series.bucket];
 
   return (
@@ -79,12 +75,12 @@ export function ThemeTrendsChart({
 
           <XAxis
             dataKey="bucketStart"
-            interval={tickInterval}
+            interval="preserveStartEnd"
             tickFormatter={(value: string) => byStart.get(value)?.label ?? ""}
             tickLine={false}
             axisLine={{ stroke: CHART_AXIS }}
             tick={{ fill: CHART_MUTED, fontSize: 12 }}
-            minTickGap={8}
+            minTickGap={32}
           />
 
           <YAxis
