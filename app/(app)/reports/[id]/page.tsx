@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getPrincipal } from "@/lib/auth";
@@ -469,3 +470,5 @@ export default async function ReportPage({ params }: { params: { id: string } })
     </>
   );
 }
+
+export const metadata: Metadata = { title: "Report" };

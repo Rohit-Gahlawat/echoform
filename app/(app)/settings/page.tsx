@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Role } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
@@ -22,3 +23,5 @@ export default async function SettingsPage() {
     </>
   );
 }
+
+export const metadata: Metadata = { title: "Settings" };

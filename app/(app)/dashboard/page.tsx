@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Card } from "@/components/ui/card";
 import { ErrorState } from "@/components/ui/states";
@@ -264,3 +265,5 @@ export default async function DashboardPage({ searchParams }: { searchParams: Se
     </>
   );
 }
+
+export const metadata: Metadata = { title: "Dashboard" };

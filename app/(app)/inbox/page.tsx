@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Role } from "@prisma/client";
@@ -110,3 +111,5 @@ export default async function InboxPage({ searchParams }: { searchParams: Search
     </>
   );
 }
+
+export const metadata: Metadata = { title: "Inbox" };
