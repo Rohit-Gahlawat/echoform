@@ -80,7 +80,7 @@ export function CsvImport({ limits }: { limits: CsvImportLimits }) {
           <a
             href={templateHref}
             download="loop-feedback-template.csv"
-            className="whitespace-nowrap py-2 text-sm font-medium text-indigo-600 hover:text-indigo-700"
+            className="whitespace-nowrap py-2 text-sm font-medium text-ink underline decoration-hairline-strong underline-offset-4 hover:decoration-ink"
           >
             Download template
           </a>
@@ -98,7 +98,7 @@ export function CsvImport({ limits }: { limits: CsvImportLimits }) {
               id="csv-file"
               type="file"
               accept=".csv,text/csv"
-              className="h-auto py-2 file:mr-3 file:rounded file:border-0 file:bg-slate-100 file:px-3 file:py-1 file:text-sm file:text-slate-700"
+              className="h-auto py-2 file:mr-3 file:rounded file:border-0 file:bg-surface-2 file:px-3 file:py-1 file:text-sm file:text-ink-muted"
               onChange={(event) => {
                 setFile(event.target.files?.[0] ?? null);
                 setError(null);
@@ -115,7 +115,7 @@ export function CsvImport({ limits }: { limits: CsvImportLimits }) {
 
           <Button type="submit" disabled={busy || !file}>
             {busy ? <Spinner /> : null}
-            {busy ? "Importing" : "Import"}
+            {busy ? "Importing…" : "Import"}
           </Button>
         </form>
 
@@ -127,9 +127,9 @@ export function CsvImport({ limits }: { limits: CsvImportLimits }) {
 
 function ImportReport({ result }: { result: ImportResult }) {
   return (
-    <div role="status" className="space-y-3 rounded-md border border-slate-200 bg-slate-50 p-4">
-      <p className="text-sm text-slate-700">
-        <span className="font-medium text-slate-900">{result.imported}</span> of {result.totalRows} rows
+    <div role="status" className="space-y-3 rounded-md border border-hairline bg-canvas p-4">
+      <p className="text-sm text-ink-muted">
+        <span className="font-medium text-ink">{result.imported}</span> of {result.totalRows} rows
         imported.{" "}
         {result.failed > 0 ? (
           <span className="font-medium text-red-700">{result.failed} rejected.</span>
@@ -139,7 +139,7 @@ function ImportReport({ result }: { result: ImportResult }) {
       </p>
 
       {result.errors.length > 0 ? (
-        <div className="max-h-64 overflow-y-auto rounded border border-slate-200 bg-white">
+        <div className="max-h-64 overflow-y-auto rounded border border-hairline bg-white">
           <Table>
             <thead>
               <tr>
@@ -160,7 +160,7 @@ function ImportReport({ result }: { result: ImportResult }) {
       ) : null}
 
       {result.errorsTruncated ? (
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-ink-subtle">
           Only the first {result.errors.length} problems are listed. Fix these and import the rest again.
         </p>
       ) : null}

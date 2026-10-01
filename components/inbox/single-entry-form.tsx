@@ -138,7 +138,7 @@ export function SingleEntryForm({ channels }: { channels: string[] }) {
 
           <Button type="submit" disabled={busy}>
             {busy ? <Spinner /> : null}
-            {busy ? "Adding" : "Add feedback"}
+            {busy ? "Adding…" : "Add feedback"}
           </Button>
         </form>
       </CardBody>

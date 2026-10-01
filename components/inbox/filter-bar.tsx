@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardBody } from "@/components/ui/card";
 import { Field, Input, Select } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/states";
+import { cn } from "@/lib/cn";
 import { UNCLASSIFIED } from "@/app/api/feedback/_constants";
 import type { FilterOptions } from "@/app/api/feedback/_query";
 import { SENTIMENT_LABELS, STATUS_LABELS } from "./tags";
@@ -33,6 +34,8 @@ export function FilterBar({
 
   const urlQuery = searchParams.get("q") ?? "";
   const [search, setSearch] = useState(urlQuery);
+  // On a phone the filters fold away behind a button, so the results are not a screen away.
+  const [showFilters, setShowFilters] = useState(false);
 
   // Keeps the box in step when the URL changes from elsewhere, such as Clear all
   // or the browser's back button.
@@ -91,6 +94,8 @@ export function FilterBar({
             <Input
               id="inbox-search"
               type="search"
+              name="q"
+              autoComplete="off"
               placeholder="timeout, billing, mobile login…"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
@@ -98,7 +103,25 @@ export function FilterBar({
           </Field>
         </form>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <button
+          type="button"
+          className="flex w-full items-center justify-between rounded-lg border border-hairline-strong bg-surface px-3 py-2.5 text-sm font-medium text-ink md:hidden"
+          aria-expanded={showFilters}
+          aria-controls="filter-panel"
+          onClick={() => setShowFilters((open) => !open)}
+        >
+          <span>
+            {showFilters ? "Hide filters" : "Show filters"}
+            {activeFilterCount > 0 ? ` (${activeFilterCount} applied)` : ""}
+          </span>
+          <span aria-hidden="true" className={cn("transition-transform duration-150", showFilters && "rotate-180")}>
+            ▾
+          </span>
+        </button>
+
+        <div id="filter-panel" className={cn("space-y-4 md:block", showFilters ? "block" : "hidden")}>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
           <Field label="Channel" htmlFor="filter-channel">
             <Select
               id="filter-channel"
@@ -160,7 +183,7 @@ export function FilterBar({
             </Select>
           </Field>
 
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2 lg:col-span-2">
             <Field label="From" htmlFor="filter-from">
               <Input
                 id="filter-from"
@@ -192,12 +215,13 @@ export function FilterBar({
           >
             Clear all
           </Button>
-          <span className="text-sm text-slate-500">
+          <span className="text-sm text-ink-subtle">
             {activeFilterCount === 0
               ? "No filters applied."
               : `${activeFilterCount} filter${activeFilterCount === 1 ? "" : "s"} applied.`}
           </span>
           {pending ? <Spinner /> : null}
+        </div>
         </div>
       </CardBody>
     </Card>

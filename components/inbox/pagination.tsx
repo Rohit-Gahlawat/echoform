@@ -29,18 +29,18 @@ export function Pagination({ page, perPage, total, totalPages }: Omit<FeedbackPa
   const last = Math.min(page * perPage, total);
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 px-5 py-3">
-      <p className="text-sm text-slate-500">
+    <div className="flex flex-wrap items-center justify-between gap-4 border-t border-hairline px-5 py-3">
+      <p className="text-sm text-ink-subtle">
         {total === 0 ? "No results" : `Showing ${first} to ${last} of ${total}`}
         {pending ? <Spinner className="ml-2 align-middle" /> : null}
       </p>
 
       <div className="flex items-center gap-3">
-        <label className="flex items-center gap-2 text-sm text-slate-500">
+        <label className="flex items-center gap-2 text-sm text-ink-subtle">
           Per page
           <Select
             aria-label="Results per page"
-            className="h-8 w-20"
+            className="h-9 w-20 text-sm"
             value={String(perPage)}
             onChange={(event) => go({ perPage: event.target.value, page: "1" })}
           >
@@ -52,7 +52,7 @@ export function Pagination({ page, perPage, total, totalPages }: Omit<FeedbackPa
           </Select>
         </label>
 
-        <span className="text-sm text-slate-500">
+        <span className="text-sm text-ink-subtle">
           Page {page} of {totalPages}
         </span>
 
