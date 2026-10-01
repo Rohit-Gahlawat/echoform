@@ -58,7 +58,7 @@ export function SpikeSummary({
 
             <Link
               href={inboxHref(theme.id, filters)}
-              className="mt-3 inline-block text-sm font-medium text-indigo-700 hover:text-indigo-900"
+              className="mt-2 inline-block py-2 text-sm font-medium text-indigo-700 hover:text-indigo-900"
             >
               {`Read the ${formatCount(theme.total)} ${theme.total === 1 ? "item" : "items"} in this theme`}
             </Link>

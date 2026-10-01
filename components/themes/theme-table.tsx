@@ -67,7 +67,7 @@ export function ThemeTable({
             <Td>
               <Link
                 href={inboxHref(theme.id, filters)}
-                className="flex items-center gap-2 font-medium text-indigo-700 hover:text-indigo-900"
+                className="flex items-center gap-2 py-1.5 font-medium text-indigo-700 hover:text-indigo-900"
               >
                 <span
                   aria-hidden

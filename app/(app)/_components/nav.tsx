@@ -22,7 +22,7 @@ export function Nav({ name, role, workspace }: { name: string; role: Role; works
   return (
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 sm:px-6">
-        <Link href="/dashboard" className="flex items-center gap-2 font-semibold tracking-tight">
+        <Link href="/dashboard" className="flex items-center gap-2 py-1.5 font-semibold tracking-tight">
           <span className="grid h-7 w-7 place-items-center rounded-md bg-indigo-600 text-sm text-white">L</span>
           LOOP
         </Link>
@@ -54,7 +54,7 @@ export function Nav({ name, role, workspace }: { name: string; role: Role; works
           <Badge tone="info">{role}</Badge>
           <button
             onClick={() => signOut({ callbackUrl: "/login" })}
-            className="text-sm font-medium text-slate-600 hover:text-slate-900"
+            className="-mr-2 rounded-md px-2 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900"
           >
             Sign out
           </button>

@@ -308,7 +308,7 @@ export function AskConsole({
                 type="button"
                 disabled={busy}
                 onClick={() => void ask(suggestion)}
-                className="rounded-full border border-slate-300 px-3 py-1 text-xs text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-400"
+                className="rounded-full border border-slate-300 px-3 py-2.5 text-xs md:py-1 text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-400"
               >
                 {suggestion}
               </button>

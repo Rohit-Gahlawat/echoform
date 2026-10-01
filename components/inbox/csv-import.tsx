@@ -80,7 +80,7 @@ export function CsvImport({ limits }: { limits: CsvImportLimits }) {
           <a
             href={templateHref}
             download="loop-feedback-template.csv"
-            className="whitespace-nowrap text-sm font-medium text-indigo-600 hover:text-indigo-700"
+            className="whitespace-nowrap py-2 text-sm font-medium text-indigo-600 hover:text-indigo-700"
           >
             Download template
           </a>
