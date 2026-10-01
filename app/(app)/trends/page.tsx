@@ -90,10 +90,10 @@ function NotClassifiedYet({
               <ReclassifyButton
                 target={{ target: "unclassified" }}
                 label="Classify the next few items"
-                variant="primary"
+                variant="ai"
                 size="md"
               />
-              <p className="max-w-md text-sm text-slate-500">
+              <p className="max-w-md text-sm text-ink-subtle">
                 This classifies a small batch so you can see the result straight away. For the
                 whole backlog run scripts/backfill-classification.ts, which paces itself against
                 the provider&apos;s rate limit.
@@ -119,9 +119,9 @@ function CoverageNote({
   params.set("sentiment", UNCLASSIFIED);
 
   return (
-    <p className="text-sm text-slate-500">
+    <p className="text-sm text-ink-subtle">
       {`${formatCount(coverage.unclassified)} of ${formatCount(coverage.total)} items in this slice are not classified yet, so they are counted in no theme. `}
-      <Link href={`/inbox?${params.toString()}`} className="font-medium text-indigo-700 hover:text-indigo-900">
+      <Link href={`/inbox?${params.toString()}`} className="font-medium text-ink underline decoration-hairline-strong underline-offset-4 hover:decoration-ink">
         Read them in the inbox
       </Link>
       .
@@ -169,6 +169,7 @@ export default async function TrendsPage({ searchParams }: { searchParams: Searc
             <ReclassifyButton
               target={{ target: "unclassified" }}
               label="Classify pending items"
+              variant="ai"
             />
           ) : undefined
         }
@@ -195,20 +196,20 @@ export default async function TrendsPage({ searchParams }: { searchParams: Searc
       ) : (
         <div className="space-y-4">
           <section aria-labelledby="spiking-heading" className="space-y-3">
-            <h2 id="spiking-heading" className="text-sm font-semibold text-slate-900">
+            <h2 id="spiking-heading" className="text-sm font-semibold text-ink">
               {`Spiking against the previous ${window.days} days`}
             </h2>
 
             {!window.rangeCoversWindow ? (
               <Card>
-                <CardBody className="text-sm text-slate-500">
+                <CardBody className="text-sm text-ink-subtle">
                   The selected date range ends before the last {window.days} days began, so no
                   theme can be compared against them.
                 </CardBody>
               </Card>
             ) : spiking.length === 0 ? (
               <Card>
-                <CardBody className="text-sm text-slate-500">
+                <CardBody className="text-sm text-ink-subtle">
                   {`Nothing is spiking. No theme has grown enough against the ${window.days} days before to be worth interrupting you for.`}
                 </CardBody>
               </Card>
@@ -275,13 +276,13 @@ export default async function TrendsPage({ searchParams }: { searchParams: Searc
               tagged={coverage.tagged}
             />
             {coverage.unclassified > 0 ? (
-              <div className="border-t border-slate-200 px-5 py-3">
+              <div className="border-t border-hairline px-5 py-3">
                 <CoverageNote coverage={coverage} filters={filters} />
               </div>
             ) : null}
           </Card>
 
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-ink-subtle">
             {`${formatCount(coverage.tagged)} of ${formatCount(coverage.classified)} classified items carry at least one theme` +
               (coverage.classified > 0
                 ? `, ${formatPercent(coverage.tagged / coverage.classified)} of them.`

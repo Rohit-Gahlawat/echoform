@@ -60,14 +60,14 @@ function summarise(result: ReclassifyResult): string {
 export function ReclassifyButton({
   target,
   label,
-  pendingLabel = "Classifying",
+  pendingLabel = "Classifying…",
   variant = "secondary",
   size = "sm",
 }: {
   target: ReclassifyTarget;
   label: string;
   pendingLabel?: string;
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary" | "ghost" | "ai";
   size?: "sm" | "md";
 }) {
   const router = useRouter();
@@ -105,7 +105,7 @@ export function ReclassifyButton({
 
       <p
         aria-live="polite"
-        className={message?.tone === "error" ? "text-xs text-red-600" : "text-xs text-slate-500"}
+        className={message?.tone === "error" ? "text-xs text-red-600" : "text-xs text-ink-subtle"}
       >
         {message?.text ?? ""}
       </p>
