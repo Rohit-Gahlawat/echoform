@@ -32,9 +32,9 @@ export function ChartLegend({ items }: { items: LegendItem[] }) {
             className="h-2.5 w-2.5 shrink-0 rounded-sm"
             style={{ backgroundColor: item.color }}
           />
-          <span className="text-slate-600">{item.label}</span>
+          <span className="text-ink-muted">{item.label}</span>
           {item.value ? (
-            <span className="font-medium tabular-nums text-slate-900">{item.value}</span>
+            <span className="font-medium tabular-nums text-ink">{item.value}</span>
           ) : null}
         </li>
       ))}
@@ -52,8 +52,8 @@ export type TooltipRow = { key: string; label: string; value: string; color: str
  */
 export function TooltipBox({ title, rows }: { title: string; rows: TooltipRow[] }) {
   return (
-    <div className="pointer-events-none rounded-md border border-slate-200 bg-white px-3 py-2 shadow-md">
-      <p className="text-xs font-medium text-slate-500">{title}</p>
+    <div className="pointer-events-none rounded-lg border border-hairline bg-white px-3 py-2 shadow-[0_6px_20px_rgba(17,17,17,0.08)]">
+      <p className="text-xs font-medium text-ink-subtle">{title}</p>
       <ul className="mt-1.5 space-y-1">
         {rows.map((row) => (
           <li key={row.key} className="flex items-center gap-2 text-sm whitespace-nowrap">
@@ -62,8 +62,8 @@ export function TooltipBox({ title, rows }: { title: string; rows: TooltipRow[] 
               className="h-0.5 w-3 shrink-0 rounded-full"
               style={{ backgroundColor: row.color }}
             />
-            <span className="font-semibold tabular-nums text-slate-900">{row.value}</span>
-            <span className="text-slate-500">{row.label}</span>
+            <span className="font-semibold tabular-nums text-ink">{row.value}</span>
+            <span className="text-ink-subtle">{row.label}</span>
           </li>
         ))}
       </ul>

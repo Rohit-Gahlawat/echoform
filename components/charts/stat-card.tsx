@@ -31,16 +31,16 @@ export function StatCard({
   return (
     <Card>
       <CardBody>
-        <p className="text-sm font-medium text-slate-500">{label}</p>
+        <p className="text-sm font-medium text-ink-subtle">{label}</p>
 
         {unavailable ? (
-          <p className="mt-1.5 text-lg font-medium text-slate-400">{value}</p>
+          <p className="mt-1.5 text-lg font-medium text-ink-faint">{value}</p>
         ) : (
-          <p className="mt-1 text-3xl font-semibold tracking-tight text-slate-900">{value}</p>
+          <p className="mt-1 text-3xl font-semibold tracking-tight text-ink">{value}</p>
         )}
 
         {delta ? (
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-ink-muted">
             <span aria-hidden className="mr-1">
               {glyph}
             </span>
@@ -48,7 +48,7 @@ export function StatCard({
           </p>
         ) : null}
 
-        {note ? <p className="mt-2 text-sm text-slate-500">{note}</p> : null}
+        {note ? <p className="mt-2 text-sm text-ink-subtle">{note}</p> : null}
       </CardBody>
     </Card>
   );

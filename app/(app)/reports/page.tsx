@@ -44,19 +44,19 @@ function ReportRow({ report }: { report: ReportSummary }) {
     <li>
       <Link
         href={`/reports/${report.id}`}
-        className="block px-5 py-4 transition-colors hover:bg-slate-50"
+        className="block px-5 py-4 transition-colors hover:bg-canvas"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h3 className="text-sm font-semibold text-slate-900">{report.title}</h3>
-          <p className="text-xs text-slate-500">
+          <h3 className="text-sm font-semibold text-ink">{report.title}</h3>
+          <p className="text-xs text-ink-subtle">
             {RANGE.format(new Date(report.periodStart))} to{" "}
             {RANGE.format(new Date(report.periodEnd))}
           </p>
         </div>
         {report.headline ? (
-          <p className="mt-1 text-sm text-slate-600">{report.headline}</p>
+          <p className="mt-1 text-sm text-ink-muted">{report.headline}</p>
         ) : null}
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-ink-subtle">
           {report.total === null ? "Content unreadable" : `${report.total} items`}
           {" · "}
           {report.generatedBy?.name ?? "a removed member"}
@@ -131,25 +131,25 @@ export default async function ReportsPage({ searchParams }: { searchParams: Sear
               }
             />
           ) : (
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-hairline-soft">
               {page.items.map((report) => (
                 <ReportRow key={report.id} report={report} />
               ))}
             </ul>
           )}
           {page.totalPages > 1 ? (
-            <CardBody className="flex items-center justify-between border-t border-slate-200 text-sm text-slate-600">
+            <CardBody className="flex items-center justify-between border-t border-hairline text-sm text-ink-muted">
               <span>
                 Page {page.page} of {page.totalPages}
               </span>
               <span className="flex gap-3">
                 {page.page > 1 ? (
-                  <Link className="text-indigo-700" href={`/reports?page=${page.page - 1}`}>
+                  <Link className="text-ink underline decoration-hairline-strong underline-offset-4 hover:decoration-ink" href={`/reports?page=${page.page - 1}`}>
                     Previous
                   </Link>
                 ) : null}
                 {page.page < page.totalPages ? (
-                  <Link className="text-indigo-700" href={`/reports?page=${page.page + 1}`}>
+                  <Link className="text-ink underline decoration-hairline-strong underline-offset-4 hover:decoration-ink" href={`/reports?page=${page.page + 1}`}>
                     Next
                   </Link>
                 ) : null}

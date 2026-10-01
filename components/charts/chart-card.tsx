@@ -27,14 +27,14 @@ export function ChartCard({
       <CardHeader title={title} description={description} />
       <CardBody className="flex-1">{children}</CardBody>
 
-      {note ? <p className="px-5 pb-4 text-sm text-slate-500">{note}</p> : null}
+      {note ? <p className="px-5 pb-4 text-sm text-ink-subtle">{note}</p> : null}
 
       {table ? (
-        <details className="border-t border-slate-200">
-          <summary className="cursor-pointer px-5 py-3 text-sm font-medium text-slate-600 hover:text-slate-900">
+        <details className="border-t border-hairline">
+          <summary className="cursor-pointer px-5 py-3 text-sm font-medium text-ink-muted hover:text-ink">
             Show the numbers
           </summary>
-          <div className="border-t border-slate-200">{table}</div>
+          <div className="border-t border-hairline">{table}</div>
         </details>
       ) : null}
     </Card>

@@ -67,7 +67,7 @@ export function ThemeTable({
             <Td>
               <Link
                 href={inboxHref(theme.id, filters)}
-                className="flex items-center gap-2 py-1.5 font-medium text-indigo-700 hover:text-indigo-900"
+                className="flex items-center gap-2 py-1.5 font-medium text-ink underline decoration-hairline-strong underline-offset-4 hover:decoration-ink"
               >
                 <span
                   aria-hidden
@@ -91,7 +91,7 @@ export function ThemeTable({
                 no share to take, and printing 0% would read as a real answer. */}
             <Td className="text-right tabular-nums">
               {theme.share === null || tagged === 0 ? (
-                <span className="text-slate-400">Not known</span>
+                <span className="text-ink-faint">Not known</span>
               ) : (
                 formatPercent(theme.share)
               )}
@@ -105,7 +105,7 @@ export function ThemeTable({
 
             <Td className="text-right tabular-nums">
               {theme.averageConfidence === null ? (
-                <span className="text-slate-400">{confidenceLabel(null)}</span>
+                <span className="text-ink-faint">{confidenceLabel(null)}</span>
               ) : (
                 confidenceLabel(theme.averageConfidence)
               )}
@@ -115,7 +115,7 @@ export function ThemeTable({
               <Td className="text-right">
                 <div className="flex justify-end">
                   {theme.total === 0 ? (
-                    <span className="text-xs text-slate-400">Nothing to re-check</span>
+                    <span className="text-xs text-ink-faint">Nothing to re-check</span>
                   ) : (
                     <ReclassifyButton
                       target={{ target: "theme", themeId: theme.id, limit: RECLASSIFY_LIMIT }}

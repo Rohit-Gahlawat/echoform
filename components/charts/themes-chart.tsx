@@ -142,7 +142,7 @@ export function ThemesChart({ breakdown }: { breakdown: ThemeBreakdown }) {
       </ResponsiveContainer>
 
       {breakdown.themeCount > rows.length ? (
-        <p className="mt-3 text-sm text-slate-500">
+        <p className="mt-3 text-sm text-ink-subtle">
           {`Showing the top ${rows.length} of ${breakdown.themeCount} themes.`}
         </p>
       ) : null}

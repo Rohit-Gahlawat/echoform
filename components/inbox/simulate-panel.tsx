@@ -70,12 +70,12 @@ export function SimulatePanel({ sources }: { sources: SimulatedSourceSummary[] }
           {sources.map((source) => (
             <div
               key={source.id}
-              className="flex flex-col justify-between gap-3 rounded-md border border-slate-200 p-3"
+              className="flex flex-col justify-between gap-3 rounded-md border border-hairline p-3"
             >
               <div>
-                <p className="text-sm font-medium text-slate-900">{source.label}</p>
-                <p className="mt-0.5 text-xs text-slate-500">{source.description}</p>
-                <p className="mt-1 text-xs text-slate-400">Lands as &ldquo;{source.channel}&rdquo;</p>
+                <p className="text-sm font-medium text-ink">{source.label}</p>
+                <p className="mt-0.5 text-xs text-ink-subtle">{source.description}</p>
+                <p className="mt-1 text-xs text-ink-faint">Lands as &ldquo;{source.channel}&rdquo;</p>
               </div>
               <Button
                 variant="secondary"

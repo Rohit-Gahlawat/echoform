@@ -18,9 +18,9 @@ export default function DashboardLoading() {
           {["total", "negative", "new"].map((key) => (
             <Card key={key}>
               <CardBody>
-                <div className="h-4 w-24 rounded bg-slate-100" />
-                <div className="mt-3 h-8 w-16 rounded bg-slate-100" />
-                <div className="mt-3 h-4 w-32 rounded bg-slate-100" />
+                <div className="h-4 w-24 rounded bg-surface-2" />
+                <div className="mt-3 h-8 w-16 rounded bg-surface-2" />
+                <div className="mt-3 h-4 w-32 rounded bg-surface-2" />
               </CardBody>
             </Card>
           ))}
