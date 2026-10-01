@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Role } from "@prisma/client";
 import { getPrincipal } from "@/lib/auth";
@@ -49,3 +50,5 @@ export default async function AskPage() {
     </>
   );
 }
+
+export const metadata: Metadata = { title: "Ask LOOP" };

@@ -27,9 +27,6 @@ import { CHART_AXIS, CHART_GRID, CHART_INK, CHART_MUTED, CHART_SURFACE, SERIES }
  * either side of it.
  */
 
-/** Roughly this many x-axis ticks, whatever the bucket count, so labels never collide. */
-const TARGET_TICKS = 8;
-
 const BUCKET_NOUN = { day: "day", week: "week", month: "month" } as const;
 
 export function VolumeChart({ series }: { series: VolumeSeries }) {
@@ -54,7 +51,6 @@ export function VolumeChart({ series }: { series: VolumeSeries }) {
       ? series.points.find((point) => point.count === highest)
       : undefined;
 
-  const tickInterval = Math.max(0, Math.ceil(series.points.length / TARGET_TICKS) - 1);
   const noun = BUCKET_NOUN[series.bucket];
 
   return (
@@ -69,12 +65,12 @@ export function VolumeChart({ series }: { series: VolumeSeries }) {
 
           <XAxis
             dataKey="bucketStart"
-            interval={tickInterval}
+            interval="preserveStartEnd"
             tickFormatter={(value: string) => byStart.get(value)?.label ?? ""}
             tickLine={false}
             axisLine={{ stroke: CHART_AXIS }}
             tick={{ fill: CHART_MUTED, fontSize: 12 }}
-            minTickGap={8}
+            minTickGap={32}
           />
 
           <YAxis

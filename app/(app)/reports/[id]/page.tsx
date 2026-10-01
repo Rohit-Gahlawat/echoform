@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getPrincipal } from "@/lib/auth";
@@ -445,7 +446,7 @@ export default async function ReportPage({ params }: { params: { id: string } })
               : "Reload the page. If it keeps happening, the details are in the server log."
           }
           action={
-            <Link className="text-sm font-medium text-indigo-700" href="/reports">
+            <Link className="inline-block py-2 text-sm font-medium text-indigo-700" href="/reports">
               Back to reports
             </Link>
           }
@@ -459,7 +460,7 @@ export default async function ReportPage({ params }: { params: { id: string } })
       <style dangerouslySetInnerHTML={{ __html: PRINT_CSS }} />
 
       <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-3">
-        <Link href="/reports" className="text-sm font-medium text-indigo-700">
+        <Link href="/reports" className="inline-block py-2 text-sm font-medium text-indigo-700">
           Back to reports
         </Link>
         <PrintButton />
@@ -469,3 +470,5 @@ export default async function ReportPage({ params }: { params: { id: string } })
     </>
   );
 }
+
+export const metadata: Metadata = { title: "Report" };

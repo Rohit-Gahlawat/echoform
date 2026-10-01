@@ -6,7 +6,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "LOOP",
+  title: { default: "LOOP", template: "%s | LOOP" },
   description: "Turn scattered customer feedback into a ranked, evidence-backed list of what to do next.",
 };
 

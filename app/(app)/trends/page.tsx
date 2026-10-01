@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Role } from "@prisma/client";
@@ -291,3 +292,5 @@ export default async function TrendsPage({ searchParams }: { searchParams: Searc
     </>
   );
 }
+
+export const metadata: Metadata = { title: "Trends" };
