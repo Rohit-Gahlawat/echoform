@@ -33,19 +33,22 @@ export default function LoginPage() {
   }
 
   return (
+    <>
     <Card>
       <CardBody className="space-y-5 p-6">
         <div>
-          <h1 className="text-lg font-semibold text-slate-900">Sign in</h1>
-          <p className="mt-1 text-sm text-slate-500">Welcome back.</p>
+          <h1 className="text-xl font-medium tracking-display text-ink">Sign in</h1>
+          <p className="mt-1 text-sm text-ink-subtle">Welcome back.</p>
         </div>
 
         <form onSubmit={onSubmit} className="space-y-4">
           <Field label="Email" htmlFor="email">
             <Input
               id="email"
+              name="email"
               type="email"
               autoComplete="email"
+              spellCheck={false}
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -55,6 +58,7 @@ export default function LoginPage() {
           <Field label="Password" htmlFor="password">
             <Input
               id="password"
+              name="password"
               type="password"
               autoComplete="current-password"
               required
@@ -70,17 +74,27 @@ export default function LoginPage() {
           ) : null}
 
           <Button type="submit" className="w-full" disabled={submitting}>
-            {submitting ? "Signing in" : "Sign in"}
+            {submitting ? "Signing in…" : "Sign in"}
           </Button>
         </form>
 
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-ink-subtle">
           No workspace yet?{" "}
-          <Link href="/signup" className="font-medium text-indigo-600 hover:text-indigo-700">
+          <Link href="/signup" className="font-medium text-ink underline decoration-hairline-strong underline-offset-4 hover:decoration-ink">
             Create one
           </Link>
         </p>
       </CardBody>
     </Card>
+    <div className="mt-4 rounded-xl border border-hairline-soft bg-surface/60 px-5 py-4 text-sm text-ink-muted">
+      <p className="font-medium text-ink">Trying the demo?</p>
+      <p className="mt-1 leading-relaxed">
+        Sign in as <code className="font-mono text-[13px] text-ink">admin@loop.demo</code>,{" "}
+        <code className="font-mono text-[13px] text-ink">analyst@loop.demo</code> or{" "}
+        <code className="font-mono text-[13px] text-ink">viewer@loop.demo</code>. The password for all three is{" "}
+        <code className="font-mono text-[13px] text-ink">Demo1234!</code>
+      </p>
+    </div>
+    </>
   );
 }

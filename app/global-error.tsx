@@ -17,16 +17,16 @@ export default function GlobalError({
 
   return (
     <html lang="en">
-      <body className="bg-slate-50 text-slate-900 antialiased">
+      <body className="bg-canvas text-ink antialiased">
         <main className="flex min-h-screen flex-col items-center justify-center px-4 py-12 text-center">
           <h1 className="text-2xl font-semibold tracking-tight">Something broke</h1>
-          <p className="mt-3 max-w-sm text-sm text-slate-600">
+          <p className="mt-3 max-w-sm text-sm text-ink-muted">
             The app ran into a problem it could not fix on its own. Try again. If it keeps
             happening, reload the page.
           </p>
           <button
             onClick={reset}
-            className="mt-6 inline-flex h-10 items-center rounded-md bg-indigo-600 px-4 text-sm font-medium text-white hover:bg-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            className="mt-6 inline-flex h-10 items-center rounded-lg bg-ink px-[18px] text-[15px] font-medium text-white hover:bg-ink-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             Try again
           </button>

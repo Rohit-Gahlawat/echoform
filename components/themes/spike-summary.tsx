@@ -31,7 +31,7 @@ export function SpikeSummary({
         <Card key={theme.id}>
           <CardBody>
             <div className="flex items-start justify-between gap-3">
-              <p className="flex items-center gap-2 text-sm font-medium text-slate-700">
+              <p className="flex items-center gap-2 text-sm font-medium text-ink-muted">
                 <span
                   aria-hidden
                   className="h-2.5 w-2.5 shrink-0 rounded-sm"
@@ -44,12 +44,12 @@ export function SpikeSummary({
               </Badge>
             </div>
 
-            <p className="mt-1 text-3xl font-semibold tracking-tight text-slate-900">
+            <p className="mt-1 text-3xl font-semibold tracking-tight text-ink">
               {formatCount(theme.current)}
             </p>
-            <p className="text-sm text-slate-500">{`in the last ${windowDays} days`}</p>
+            <p className="text-sm text-ink-subtle">{`in the last ${windowDays} days`}</p>
 
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm text-ink-muted">
               <span aria-hidden className="mr-1">
                 {theme.change > 0 ? "↑" : theme.change < 0 ? "↓" : "→"}
               </span>
@@ -58,7 +58,7 @@ export function SpikeSummary({
 
             <Link
               href={inboxHref(theme.id, filters)}
-              className="mt-2 inline-block py-2 text-sm font-medium text-indigo-700 hover:text-indigo-900"
+              className="mt-2 inline-block py-2 text-sm font-medium text-ink underline decoration-hairline-strong underline-offset-4 hover:decoration-ink"
             >
               {`Read the ${formatCount(theme.total)} ${theme.total === 1 ? "item" : "items"} in this theme`}
             </Link>

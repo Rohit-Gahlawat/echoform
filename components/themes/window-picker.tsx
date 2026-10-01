@@ -34,7 +34,7 @@ export function WindowPicker() {
 
   return (
     <div className="mb-3 flex flex-wrap items-center gap-2">
-      <span className="mr-1 text-sm font-medium text-slate-700">Compare against</span>
+      <span className="mr-1 text-sm font-medium text-ink-muted">Compare against</span>
 
       {WINDOWS.map((days) => (
         <button
@@ -43,8 +43,8 @@ export function WindowPicker() {
           aria-pressed={active === days}
           className={cn(
             "rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
-            "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600",
-            active === days ? "bg-indigo-50 text-indigo-700" : "text-slate-600 hover:bg-slate-100",
+            "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
+            active === days ? "bg-surface text-ink ring-1 ring-hairline" : "text-ink-muted hover:bg-surface/70 hover:text-ink",
           )}
           onClick={() => apply(days)}
         >

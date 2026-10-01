@@ -44,26 +44,27 @@ export default function SignupPage() {
     <Card>
       <CardBody className="space-y-5 p-6">
         <div>
-          <h1 className="text-lg font-semibold text-slate-900">Create your workspace</h1>
-          <p className="mt-1 text-sm text-slate-500">You will be its first administrator.</p>
+          <h1 className="text-xl font-medium tracking-display text-ink">Create your workspace</h1>
+          <p className="mt-1 text-sm text-ink-subtle">You will be its first administrator.</p>
         </div>
 
         <form onSubmit={onSubmit} className="space-y-4">
           <Field label="Your name" htmlFor="name">
-            <Input id="name" required value={form.name} onChange={update("name")} />
+            <Input id="name" name="name" autoComplete="name" required value={form.name} onChange={update("name")} />
           </Field>
 
           <Field label="Workspace name" htmlFor="workspaceName" hint="Usually your company name.">
-            <Input id="workspaceName" required value={form.workspaceName} onChange={update("workspaceName")} />
+            <Input id="workspaceName" name="organization" autoComplete="organization" required value={form.workspaceName} onChange={update("workspaceName")} />
           </Field>
 
           <Field label="Email" htmlFor="email">
-            <Input id="email" type="email" autoComplete="email" required value={form.email} onChange={update("email")} />
+            <Input id="email" name="email" type="email" autoComplete="email" spellCheck={false} required value={form.email} onChange={update("email")} />
           </Field>
 
           <Field label="Password" htmlFor="password" hint="At least 8 characters.">
             <Input
               id="password"
+              name="password"
               type="password"
               autoComplete="new-password"
               required
@@ -80,13 +81,13 @@ export default function SignupPage() {
           ) : null}
 
           <Button type="submit" className="w-full" disabled={submitting}>
-            {submitting ? "Creating" : "Create workspace"}
+            {submitting ? "Creating…" : "Create workspace"}
           </Button>
         </form>
 
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-ink-subtle">
           Already have an account?{" "}
-          <Link href="/login" className="font-medium text-indigo-600 hover:text-indigo-700">
+          <Link href="/login" className="font-medium text-ink underline decoration-hairline-strong underline-offset-4 hover:decoration-ink">
             Sign in
           </Link>
         </p>

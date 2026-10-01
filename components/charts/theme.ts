@@ -3,6 +3,9 @@ import type { Sentiment } from "@prisma/client";
 /**
  * Chart tokens.
  *
+ * The chrome greys follow the warm neutrals in tailwind.config.ts. The data colours below
+ * are unchanged from the palette check.
+ *
  * Every colour a chart paints comes from here, and every one of them is a
  * documented step rather than an eyeballed hex. The categorical slot and the
  * diverging pair were both run through the palette validator against this app's
@@ -18,10 +21,10 @@ import type { Sentiment } from "@prisma/client";
 export const CHART_SURFACE = "#ffffff";
 
 /** Chrome. Recessive by design: hairline, solid, one step off the surface. */
-export const CHART_GRID = "#e1e0d9";
-export const CHART_AXIS = "#c3c2b7";
-export const CHART_MUTED = "#898781";
-export const CHART_INK = "#52514e";
+export const CHART_GRID = "#e6e1d9";
+export const CHART_AXIS = "#c9c3b9";
+export const CHART_MUTED = "#6b6a66";
+export const CHART_INK = "#5f5e5b";
 
 /**
  * One series, one colour. Volume over time and theme counts are each a single

@@ -52,10 +52,10 @@ const DATE = new Intl.DateTimeFormat("en-GB", {
 
 function FeedbackCitation({ item, index }: { item: RetrievedFeedback; index?: number }) {
   return (
-    <li className="rounded-md border border-slate-200 bg-slate-50 px-3 py-2">
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+    <li className="rounded-md border border-hairline bg-canvas px-3 py-2">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-subtle">
         {index === undefined ? null : (
-          <span className="font-semibold text-slate-600">{index}.</span>
+          <span className="font-semibold text-ink-muted">{index}.</span>
         )}
         <span>{DATE.format(new Date(item.createdAt))}</span>
         <span aria-hidden>&middot;</span>
@@ -71,8 +71,8 @@ function FeedbackCitation({ item, index }: { item: RetrievedFeedback; index?: nu
           {(item.similarity * 100).toFixed(0)}% match
         </span>
       </div>
-      <p className="mt-1 text-sm text-slate-800">{item.content}</p>
-      <p className="mt-1 font-mono text-[11px] text-slate-400">{item.id}</p>
+      <p className="mt-1 text-sm text-ink">{item.content}</p>
+      <p className="mt-1 font-mono text-[11px] text-ink-faint">{item.id}</p>
     </li>
   );
 }
@@ -93,7 +93,7 @@ function AnswerBlock({ answer }: { answer: AskAnswer }) {
         {answer.needsIndex ? <Badge tone="info">Index not built</Badge> : null}
       </div>
 
-      <p className="whitespace-pre-line text-sm leading-relaxed text-slate-800">{answer.answer}</p>
+      <p className="whitespace-pre-line text-sm leading-relaxed text-ink">{answer.answer}</p>
 
       {answer.note ? (
         <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
@@ -103,7 +103,7 @@ function AnswerBlock({ answer }: { answer: AskAnswer }) {
 
       {answer.citations.length > 0 ? (
         <div>
-          <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <h4 className="text-xs font-semibold uppercase tracking-wide text-ink-subtle">
             Feedback this answer is based on
           </h4>
           <ul className="mt-2 space-y-2">
@@ -119,7 +119,7 @@ function AnswerBlock({ answer }: { answer: AskAnswer }) {
           <button
             type="button"
             onClick={() => setShowAll((value) => !value)}
-            className="text-sm font-medium text-indigo-700 hover:text-indigo-900"
+            className="text-sm font-medium text-ink underline decoration-hairline-strong underline-offset-4 hover:decoration-ink"
             aria-expanded={showAll}
           >
             {showAll ? "Hide" : "Show"} the other {others.length} items that were searched
@@ -227,9 +227,9 @@ export function AskConsole({
             description={`${coverage.embedded} of ${coverage.total} items are indexed for search. Anything not indexed cannot be found or cited.`}
             action={
               canBuildIndex ? (
-                <Button onClick={buildIndex} disabled={indexing || busy}>
+                <Button variant="ai" onClick={buildIndex} disabled={indexing || busy}>
                   {indexing ? <Spinner /> : null}
-                  {indexing ? "Indexing" : "Build search index"}
+                  {indexing ? "Indexing…" : "Build search index"}
                 </Button>
               ) : null
             }
@@ -237,7 +237,7 @@ export function AskConsole({
           {indexing || indexError || indexNote || !canBuildIndex ? (
             <CardBody>
               {indexing ? (
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-ink-muted">
                   Indexing {coverage.missing} remaining items. This provider rate limits
                   heavily, so a full pass can pause for up to a minute.
                 </p>
@@ -245,7 +245,7 @@ export function AskConsole({
               {indexError ? <p className="text-sm text-red-600">{indexError}</p> : null}
               {indexNote ? <p className="text-sm text-emerald-700">{indexNote}</p> : null}
               {!canBuildIndex ? (
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-ink-muted">
                   Ask an admin or analyst to build the index. Viewers can ask questions but
                   cannot write to it.
                 </p>
@@ -274,6 +274,8 @@ export function AskConsole({
             </label>
             <Textarea
               id="ask-question"
+              name="question"
+              autoComplete="off"
               rows={3}
               value={question}
               maxLength={MAX_QUESTION}
@@ -289,14 +291,14 @@ export function AskConsole({
               }}
             />
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-ink-subtle">
                 {indexed
                   ? `Searching ${coverage.embedded} indexed items.`
                   : `Searching ${coverage.embedded} of ${coverage.total} items.`}
               </p>
-              <Button type="submit" disabled={busy || question.trim().length < 3}>
+              <Button type="submit" variant="ai" disabled={busy || question.trim().length < 3}>
                 {busy ? <Spinner /> : null}
-                {busy ? "Searching feedback" : "Ask"}
+                {busy ? "Searching feedback…" : "Ask"}
               </Button>
             </div>
           </form>
@@ -308,7 +310,7 @@ export function AskConsole({
                 type="button"
                 disabled={busy}
                 onClick={() => void ask(suggestion)}
-                className="rounded-full border border-slate-300 px-3 py-2.5 text-xs md:py-1 text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-400"
+                className="rounded-full border border-hairline-strong px-3 py-2 text-xs lg:py-1.5 text-ink-muted transition-colors hover:bg-canvas disabled:cursor-not-allowed disabled:text-ink-faint"
               >
                 {suggestion}
               </button>
@@ -336,7 +338,7 @@ export function AskConsole({
             <CardHeader title={turn.question} />
             <CardBody>
               {turn.state === "pending" ? (
-                <div className="flex items-center gap-2 text-sm text-slate-500">
+                <div className="flex items-center gap-2 text-sm text-ink-subtle">
                   <Spinner />
                   Retrieving the closest feedback and reading it.
                 </div>

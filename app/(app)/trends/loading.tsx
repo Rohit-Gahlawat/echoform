@@ -19,9 +19,9 @@ export default function TrendsLoading() {
           {["first", "second", "third"].map((key) => (
             <Card key={key}>
               <CardBody>
-                <div className="h-4 w-32 rounded bg-slate-100" />
-                <div className="mt-3 h-8 w-12 rounded bg-slate-100" />
-                <div className="mt-3 h-4 w-40 rounded bg-slate-100" />
+                <div className="h-4 w-32 rounded bg-surface-2" />
+                <div className="mt-3 h-8 w-12 rounded bg-surface-2" />
+                <div className="mt-3 h-4 w-40 rounded bg-surface-2" />
               </CardBody>
             </Card>
           ))}

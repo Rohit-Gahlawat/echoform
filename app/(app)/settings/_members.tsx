@@ -79,16 +79,16 @@ export function Members({
           <tbody>
             {members.map((member) => (
               <tr key={member.id}>
-                <Td className="font-medium text-slate-900">
+                <Td className="font-medium text-ink">
                   {member.name}
-                  {member.id === currentUserId ? <span className="ml-2 text-xs text-slate-400">you</span> : null}
+                  {member.id === currentUserId ? <span className="ml-2 text-xs text-ink-faint">you</span> : null}
                 </Td>
                 <Td>{member.email}</Td>
                 <Td>
                   {isAdmin ? (
                     <Select
                       aria-label={`Role for ${member.name}`}
-                      className="h-8 w-36"
+                      className="h-9 w-36 text-sm"
                       value={member.role}
                       disabled={busy}
                       onChange={(e) => send(`/api/members/${member.id}`, "PATCH", { role: e.target.value })}
@@ -166,7 +166,7 @@ export function Members({
 
               <div className="sm:col-span-2">
                 <Button type="submit" disabled={busy}>
-                  {busy ? "Adding" : "Add member"}
+                  {busy ? "Adding…" : "Add member"}
                 </Button>
               </div>
             </form>

@@ -32,14 +32,14 @@ export function StatusBadge({ status }: { status: FeedbackStatus }) {
 
 export function SentimentBadge({ sentiment }: { sentiment: Sentiment | null }) {
   if (!sentiment) {
-    return <span className="text-xs text-slate-400">Unclassified</span>;
+    return <span className="text-xs text-ink-faint">Unclassified</span>;
   }
   return <Badge tone={sentimentTones[sentiment]}>{SENTIMENT_LABELS[sentiment]}</Badge>;
 }
 
 export function ThemeTags({ themes }: { themes: FeedbackThemeTag[] }) {
   if (themes.length === 0) {
-    return <span className="text-xs text-slate-400">None yet</span>;
+    return <span className="text-xs text-ink-faint">None yet</span>;
   }
 
   return (

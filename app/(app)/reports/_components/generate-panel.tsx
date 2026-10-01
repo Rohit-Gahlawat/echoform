@@ -97,7 +97,7 @@ export function GeneratePanel() {
                 setFrom(range.from);
                 setTo(range.to);
               }}
-              className="rounded-full border border-slate-300 px-3 py-2.5 text-xs md:py-1 text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-400"
+              className="rounded-full border border-hairline-strong px-3 py-2 text-xs lg:py-1.5 text-ink-muted transition-colors hover:bg-canvas disabled:cursor-not-allowed disabled:text-ink-faint"
             >
               {preset.label}
             </button>
@@ -142,12 +142,12 @@ export function GeneratePanel() {
         {error ? <p className="text-sm text-red-600">{error}</p> : null}
 
         <div className="flex flex-wrap items-center gap-3">
-          <Button onClick={generate} disabled={busy || invalidRange}>
+          <Button variant="ai" onClick={generate} disabled={busy || invalidRange}>
             {busy ? <Spinner /> : null}
-            {busy ? "Generating" : "Generate report"}
+            {busy ? "Generating…" : "Generate report"}
           </Button>
           {busy ? (
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-ink-subtle">
               Counting the period, then writing the summary. This usually takes under a
               minute.
             </p>

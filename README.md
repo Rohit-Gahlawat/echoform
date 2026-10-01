@@ -71,6 +71,14 @@ Ask LOOP works in five steps. It turns the question into a vector, finds the 10 
 
 Reports work the other way round. Every figure is counted in SQL first. The model only writes the sentences around those figures, and any number in its text that is not in the statistics makes LOOP try again.
 
+## Design
+
+The look is based on Intercom's product design. Pages sit on a warm cream background, and content sits on white panels with thin borders instead of shadows. Type and main buttons are charcoal.
+
+Orange has one job. It marks the buttons that send work to the AI model: Ask, Build search index, Generate report and the classify buttons. Everything else stays neutral, so you can tell at a glance what will call the model.
+
+The interface was checked against Vercel's web interface guidelines. Every field has a label and a sensible autocomplete hint. Keyboard focus is always visible, and there is a skip to content link. Motion is turned off for people who ask their system to reduce it. On a phone, the filters fold behind a button and the inbox shows each item as a card.
+
 ## Tech stack
 
 | Part | What is used |

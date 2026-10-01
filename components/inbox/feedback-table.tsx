@@ -73,6 +73,30 @@ export function FeedbackTable({
     );
   }
 
+  // One status control, shown in the table row on wide screens and in the card on phones.
+  function statusControl(item: FeedbackListItem, status: FeedbackStatus) {
+    return canWrite ? (
+      <span className="flex items-center gap-2">
+        <Select
+          aria-label={`Status for feedback received ${formatDate(item.createdAt)}`}
+          className="h-9 w-36 text-sm"
+          value={status}
+          disabled={savingId === item.id}
+          onChange={(event) => changeStatus(item.id, event.target.value as FeedbackStatus)}
+        >
+          {STATUSES.map((option) => (
+            <option key={option} value={option}>
+              {STATUS_LABELS[option]}
+            </option>
+          ))}
+        </Select>
+        {savingId === item.id ? <Spinner /> : null}
+      </span>
+    ) : (
+      <StatusBadge status={status} />
+    );
+  }
+
   return (
     <>
       {error ? (
@@ -89,6 +113,28 @@ export function FeedbackTable({
         </div>
       ) : null}
 
+      <ul className="divide-y divide-hairline-soft md:hidden">
+        {items.map((item) => {
+          const status = optimistic[item.id] ?? item.status;
+          return (
+            <li key={item.id} className="space-y-3 px-5 py-4">
+              <div>
+                <p className="text-[15px] leading-relaxed text-ink">{item.content}</p>
+                <p className="mt-1 text-[13px] text-ink-subtle">
+                  {[item.customerLabel, item.channel, formatDate(item.createdAt)].filter(Boolean).join(" · ")}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <SentimentBadge sentiment={item.sentiment} />
+                <ThemeTags themes={item.themes} />
+              </div>
+              {statusControl(item, status)}
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="hidden md:block">
       <Table>
         <thead>
           <tr>
@@ -107,9 +153,9 @@ export function FeedbackTable({
             return (
               <tr key={item.id}>
                 <Td>
-                  <p className="text-slate-900">{item.content}</p>
+                  <p className="text-ink">{item.content}</p>
                   {item.customerLabel ? (
-                    <p className="mt-1 text-xs text-slate-500">{item.customerLabel}</p>
+                    <p className="mt-1 text-xs text-ink-subtle">{item.customerLabel}</p>
                   ) : null}
                 </Td>
                 <Td className="whitespace-nowrap">{item.channel}</Td>
@@ -119,34 +165,16 @@ export function FeedbackTable({
                 <Td>
                   <ThemeTags themes={item.themes} />
                 </Td>
-                <Td className="whitespace-nowrap text-slate-500">{formatDate(item.createdAt)}</Td>
+                <Td className="whitespace-nowrap text-ink-subtle">{formatDate(item.createdAt)}</Td>
                 <Td>
-                  {canWrite ? (
-                    <span className="flex items-center gap-2">
-                      <Select
-                        aria-label={`Status for feedback received ${formatDate(item.createdAt)}`}
-                        className="h-8 w-32"
-                        value={status}
-                        disabled={savingId === item.id}
-                        onChange={(event) => changeStatus(item.id, event.target.value as FeedbackStatus)}
-                      >
-                        {STATUSES.map((option) => (
-                          <option key={option} value={option}>
-                            {STATUS_LABELS[option]}
-                          </option>
-                        ))}
-                      </Select>
-                      {savingId === item.id ? <Spinner /> : null}
-                    </span>
-                  ) : (
-                    <StatusBadge status={status} />
-                  )}
+                  {statusControl(item, status)}
                 </Td>
               </tr>
             );
           })}
         </tbody>
       </Table>
+      </div>
 
       <p className="sr-only" aria-live="polite">
         {savingId ? "Saving status change" : ""}
