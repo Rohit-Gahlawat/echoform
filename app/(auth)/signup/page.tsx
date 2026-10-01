@@ -44,7 +44,7 @@ export default function SignupPage() {
     <Card>
       <CardBody className="space-y-5 p-6">
         <div>
-          <h1 className="text-xl font-medium tracking-display text-ink">Create your workspace</h1>
+          <h1 className="font-display text-[28px] font-normal leading-tight tracking-[-0.01em] text-ink">Create your workspace</h1>
           <p className="mt-1 text-sm text-ink-subtle">You will be its first administrator.</p>
         </div>
 

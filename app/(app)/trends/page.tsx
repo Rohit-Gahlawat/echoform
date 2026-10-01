@@ -196,7 +196,7 @@ export default async function TrendsPage({ searchParams }: { searchParams: Searc
       ) : (
         <div className="space-y-4">
           <section aria-labelledby="spiking-heading" className="space-y-3">
-            <h2 id="spiking-heading" className="text-sm font-semibold text-ink">
+            <h2 id="spiking-heading" className="text-[12px] font-semibold uppercase tracking-[0.06em] text-ink">
               {`Spiking against the previous ${window.days} days`}
             </h2>
 

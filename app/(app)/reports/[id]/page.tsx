@@ -174,7 +174,7 @@ function ReportBody({ report }: { report: ReportDetail }) {
     <div className="space-y-6">
       <Card className="report-block">
         <CardBody className="space-y-2">
-          <h1 className="text-xl font-semibold tracking-tight text-ink">
+          <h1 className="font-display text-[30px] font-normal leading-tight tracking-[-0.015em] text-ink sm:text-[36px]">
             {report.title}
           </h1>
           <p className="text-sm text-ink-muted">

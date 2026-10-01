@@ -8,10 +8,10 @@ export function Card({ className, children }: { className?: string; children: Re
 
 export function CardHeader({ title, description, action }: { title: string; description?: string; action?: ReactNode }) {
   return (
-    <div className="flex items-start justify-between gap-4 border-b border-hairline-soft px-5 py-4 sm:px-6">
+    <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 border-b border-hairline-soft px-5 py-4 sm:px-6">
       <div className="min-w-0">
-        <h2 className="text-[15px] font-semibold leading-snug text-ink">{title}</h2>
-        {description ? <p className="mt-0.5 text-sm text-ink-muted">{description}</p> : null}
+        <h2 className="text-[12px] font-semibold uppercase leading-snug tracking-[0.06em] text-ink">{title}</h2>
+        {description ? <p className="mt-1 text-sm text-ink-muted">{description}</p> : null}
       </div>
       {action}
     </div>
