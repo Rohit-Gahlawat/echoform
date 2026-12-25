@@ -8,7 +8,7 @@ This was built for the Zidio Development web internship.
 
 ## Try it
 
-Live site: https://loop-rohitgahlawat3862-7516s-projects.vercel.app
+Live site: https://echoform-app.vercel.app
 
 Sign in with one of these accounts. They belong to a demo company called Northwind Software, which has 127 pieces of sample feedback.
 
