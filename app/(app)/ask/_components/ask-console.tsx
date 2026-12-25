@@ -13,7 +13,7 @@ import type { BackfillResult, EmbeddingCoverage } from "@/lib/search/embed";
 import type { RetrievedFeedback } from "@/lib/search/retrieve";
 
 /**
- * The Ask LOOP console.
+ * The Ask EchoForm console.
  *
  * Everything shown under an answer comes from the API's own `citations` and
  * `considered` arrays, which are database rows. Nothing in this file renders

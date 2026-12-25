@@ -14,10 +14,10 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             Customer feedback analysis
           </p>
           <p className="mt-4 max-w-lg font-display text-[38px] font-normal leading-[1.02] tracking-[-0.02em] text-ink sm:text-[58px]">
-            Close the loop on customer feedback.
+            Hear what your customers are telling you.
           </p>
           <p className="mt-5 hidden max-w-md text-[17px] leading-relaxed text-ink-muted sm:block">
-            LOOP reads every ticket, review and survey answer, sorts them into themes, and shows you
+            EchoForm reads every ticket, review and survey answer, sorts them into themes, and shows you
             which problems are growing. Every answer it gives points back to the feedback it came from.
           </p>
         </div>

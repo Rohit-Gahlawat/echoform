@@ -1,4 +1,4 @@
-/** The LOOP mark: a ring for the loop, and an orange dot for the model that reads the feedback. */
+/** The EchoForm mark: a ring for the customer's voice, and an orange dot for the model that reads the feedback. */
 export function LogoMark({ size = 28 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
@@ -13,7 +13,7 @@ export function Logo() {
   return (
     <span className="flex items-center gap-2 text-[17px] font-semibold tracking-tight text-ink">
       <LogoMark />
-      LOOP
+      EchoForm
     </span>
   );
 }

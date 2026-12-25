@@ -7,11 +7,11 @@ export default function AskLoading() {
   return (
     <>
       <PageHeader
-        title="Ask LOOP"
+        title="Ask EchoForm"
         description="Ask a question and get an answer backed by real feedback."
       />
       <Card>
-        <LoadingState label="Opening Ask LOOP" />
+        <LoadingState label="Opening Ask EchoForm" />
       </Card>
     </>
   );

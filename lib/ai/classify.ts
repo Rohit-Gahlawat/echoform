@@ -197,7 +197,7 @@ type ThemeRef = { id: string; name: string };
 /* -------------------------------------------------------------------------- */
 
 const SYSTEM_PROMPT = [
-  "You classify customer feedback for LOOP, a product feedback platform.",
+  "You classify customer feedback for EchoForm, a product feedback platform.",
   "You reply with one JSON object and nothing else.",
   "No prose before it, no commentary after it, no markdown fences.",
 ].join(" ");

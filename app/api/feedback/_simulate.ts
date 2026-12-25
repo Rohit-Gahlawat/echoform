@@ -1,7 +1,7 @@
 /**
  * Simulated channel integrations.
  *
- * Stands in for the connectors LOOP would really have. Pressing a button drops a
+ * Stands in for the connectors EchoForm would really have. Pressing a button drops a
  * believable batch of feedback into the workspace so a demo can show data
  * arriving, and so the inbox is never empty on a fresh install. The channel names
  * match the ones the rest of the product uses, so simulated rows filter and group

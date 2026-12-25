@@ -9,7 +9,7 @@ import {
 } from "@/lib/search/retrieve";
 
 /**
- * Ask LOOP: retrieve first, then answer from what was retrieved.
+ * Ask EchoForm: retrieve first, then answer from what was retrieved.
  *
  * The one rule this file exists to enforce is that the reader can check the
  * answer. Two things make that true. The model is never given feedback from

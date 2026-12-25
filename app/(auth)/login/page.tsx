@@ -89,9 +89,9 @@ export default function LoginPage() {
     <div className="mt-4 rounded-xl border border-hairline-soft bg-surface/60 px-5 py-4 text-sm text-ink-muted">
       <p className="font-medium text-ink">Trying the demo?</p>
       <p className="mt-1 leading-relaxed">
-        Sign in as <code className="font-mono text-[13px] text-ink">admin@loop.demo</code>,{" "}
-        <code className="font-mono text-[13px] text-ink">analyst@loop.demo</code> or{" "}
-        <code className="font-mono text-[13px] text-ink">viewer@loop.demo</code>. The password for all three is{" "}
+        Sign in as <code className="font-mono text-[13px] text-ink">admin@echoform.demo</code>,{" "}
+        <code className="font-mono text-[13px] text-ink">analyst@echoform.demo</code> or{" "}
+        <code className="font-mono text-[13px] text-ink">viewer@echoform.demo</code>. The password for all three is{" "}
         <code className="font-mono text-[13px] text-ink">Demo1234!</code>
       </p>
     </div>

@@ -12,7 +12,7 @@ const links = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/inbox", label: "Inbox" },
   { href: "/trends", label: "Trends" },
-  { href: "/ask", label: "Ask LOOP" },
+  { href: "/ask", label: "Ask EchoForm" },
   { href: "/reports", label: "Reports" },
   { href: "/settings", label: "Settings" },
 ];
@@ -24,14 +24,14 @@ export function Nav({ name, role, workspace }: { name: string; role: Role; works
 
   return (
     <header className="sticky top-0 z-30 border-b border-hairline bg-canvas/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 px-4 pt-3 sm:h-16 sm:flex-nowrap sm:px-6 sm:pt-0">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 px-4 pt-3 sm:px-6 lg:h-16 lg:flex-nowrap lg:pt-0">
         <Link href="/dashboard" className="-my-1 rounded-lg py-1.5">
           <Logo />
         </Link>
 
         <nav
           aria-label="Main"
-          className="order-3 -mx-4 mt-2 flex w-[calc(100%+2rem)] gap-1 overflow-x-auto px-4 pb-2.5 [scrollbar-width:none] sm:order-none sm:mx-0 sm:mt-0 sm:w-auto sm:overflow-visible sm:px-0 sm:pb-0"
+          className="order-3 -mx-4 mt-2 flex w-[calc(100%+2rem)] gap-1 overflow-x-auto px-4 pb-2.5 [scrollbar-width:none] lg:order-none lg:mx-0 lg:mt-0 lg:w-auto lg:overflow-visible lg:px-0 lg:pb-0"
         >
           {links.map((link) => {
             const active = pathname === link.href || pathname.startsWith(`${link.href}/`);

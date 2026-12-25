@@ -9,7 +9,7 @@ import { PageHeader } from "../_components/page-header";
 import { AskConsole } from "./_components/ask-console";
 
 /**
- * Ask LOOP.
+ * Ask EchoForm.
  *
  * The page itself only reports how much of the workspace is searchable. The
  * questions and answers are a conversation, so they live in a client component
@@ -32,7 +32,7 @@ export default async function AskPage() {
     console.error("Ask page failed to read the search index:", error);
     return (
       <>
-        <PageHeader title="Ask LOOP" description={DESCRIPTION} />
+        <PageHeader title="Ask EchoForm" description={DESCRIPTION} />
         <Card>
           <ErrorState
             title="The search index could not be read"
@@ -45,10 +45,10 @@ export default async function AskPage() {
 
   return (
     <>
-      <PageHeader title="Ask LOOP" description={DESCRIPTION} />
+      <PageHeader title="Ask EchoForm" description={DESCRIPTION} />
       <AskConsole coverage={coverage} canBuildIndex={principal.role !== Role.VIEWER} />
     </>
   );
 }
 
-export const metadata: Metadata = { title: "Ask LOOP" };
+export const metadata: Metadata = { title: "Ask EchoForm" };

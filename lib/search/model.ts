@@ -9,7 +9,7 @@ import { EmbeddingError } from "./embed";
  * `lib/ai/provider.ts` owns the single HTTP call and is deliberately thin: it
  * has no retry, and it returns whatever text the model produced. Everything
  * that has to be true before that text is allowed near the database or the UI
- * lives here, so Ask LOOP and the report generator share one set of rules
+ * lives here, so Ask EchoForm and the report generator share one set of rules
  * rather than each inventing its own.
  *
  * This file sits under lib/search because lib/ai belongs to the classification

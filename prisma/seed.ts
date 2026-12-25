@@ -256,9 +256,9 @@ async function main() {
 
   await prisma.user.createMany({
     data: [
-      { name: "Priya Admin", email: "admin@loop.demo", passwordHash, role: Role.ADMIN, workspaceId: workspace.id },
-      { name: "Alex Analyst", email: "analyst@loop.demo", passwordHash, role: Role.ANALYST, workspaceId: workspace.id },
-      { name: "Sam Viewer", email: "viewer@loop.demo", passwordHash, role: Role.VIEWER, workspaceId: workspace.id },
+      { name: "Priya Admin", email: "admin@echoform.demo", passwordHash, role: Role.ADMIN, workspaceId: workspace.id },
+      { name: "Alex Analyst", email: "analyst@echoform.demo", passwordHash, role: Role.ANALYST, workspaceId: workspace.id },
+      { name: "Sam Viewer", email: "viewer@echoform.demo", passwordHash, role: Role.VIEWER, workspaceId: workspace.id },
     ],
   });
 
@@ -270,7 +270,7 @@ async function main() {
   await prisma.feedback.createMany({ data: feedback });
 
   console.log(`Seeded "${workspace.name}": 3 users, ${themes.length} themes, ${feedback.length} feedback items.`);
-  console.log(`Demo sign-in: admin@loop.demo / analyst@loop.demo / viewer@loop.demo  password: ${DEMO_PASSWORD}`);
+  console.log(`Demo sign-in: admin@echoform.demo / analyst@echoform.demo / viewer@echoform.demo  password: ${DEMO_PASSWORD}`);
 }
 
 main()

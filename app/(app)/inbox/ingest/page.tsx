@@ -22,7 +22,7 @@ import { SimulatePanel } from "@/components/inbox/simulate-panel";
 import { PageHeader } from "../../_components/page-header";
 
 /**
- * The three ways feedback gets into LOOP: one at a time, in bulk from a file, or
+ * The three ways feedback gets into EchoForm: one at a time, in bulk from a file, or
  * from a channel integration. All three go through the same API, which re-checks
  * the caller's role, so hiding this page from viewers is a courtesy rather than
  * the control.

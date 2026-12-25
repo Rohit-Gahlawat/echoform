@@ -1,4 +1,4 @@
-// LOOP data model.
+// EchoForm data model.
 // Every tenant-owned table carries workspaceId. No query may omit it.
 
 generator client {

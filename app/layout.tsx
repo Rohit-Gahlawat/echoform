@@ -8,7 +8,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", displ
 const display = Newsreader({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "LOOP", template: "%s | LOOP" },
+  title: { default: "EchoForm", template: "%s | EchoForm" },
   description: "Turn scattered customer feedback into a ranked, evidence-backed list of what to do next.",
 };
 

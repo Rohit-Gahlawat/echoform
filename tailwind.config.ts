@@ -2,7 +2,7 @@ import type { Config } from "tailwindcss";
 import defaultTheme from "tailwindcss/defaultTheme";
 
 /**
- * LOOP's design tokens. The look follows Intercom's product design: a warm cream page,
+ * EchoForm's design tokens. The look follows Intercom's product design: a warm cream page,
  * white surfaces that lift off it, charcoal type and buttons, and thin warm borders
  * instead of shadows. Orange is kept for one job only, marking things the AI model does.
  *

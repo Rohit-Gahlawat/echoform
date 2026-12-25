@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card";
 import { ErrorState } from "@/components/ui/states";
 import { PageHeader } from "../_components/page-header";
 
-/** Backstop for anything the Ask LOOP view does not handle itself. */
+/** Backstop for anything the Ask EchoForm view does not handle itself. */
 export default function AskError({
   error,
   reset,
@@ -21,7 +21,7 @@ export default function AskError({
   return (
     <>
       <PageHeader
-        title="Ask LOOP"
+        title="Ask EchoForm"
         description="Ask a question and get an answer backed by real feedback."
       />
       <Card>

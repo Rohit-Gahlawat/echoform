@@ -12,7 +12,7 @@ import { sendJson } from "./client";
 const BATCH_SIZES = [5, 10, 15, 25];
 
 /**
- * Stands in for the channel integrations LOOP would really have. One press drops
+ * Stands in for the channel integrations EchoForm would really have. One press drops
  * a batch of believable feedback into the workspace, so the inbox, the filters
  * and the pipeline can all be shown working with data arriving live.
  */

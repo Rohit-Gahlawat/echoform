@@ -1,6 +1,6 @@
-# LOOP
+# EchoForm
 
-LOOP helps a company make sense of the feedback its customers send. Feedback comes in from many places, like support tickets, app store reviews, surveys, sales calls and community posts. Nobody has time to read all of it. LOOP puts it all in one place. It tags each item, groups similar items into themes, and shows which themes are growing. It also answers questions in plain English, with the real feedback behind every answer.
+EchoForm helps a company make sense of the feedback its customers send. Feedback comes in from many places, like support tickets, app store reviews, surveys, sales calls and community posts. Nobody has time to read all of it. EchoForm puts it all in one place. It tags each item, groups similar items into themes, and shows which themes are growing. It also answers questions in plain English, with the real feedback behind every answer.
 
 Many companies can use the same app. Each company has its own workspace, and nobody can see another company's data.
 
@@ -14,9 +14,9 @@ Sign in with one of these accounts. They belong to a demo company called Northwi
 
 | Email | Role | What it can do |
 |---|---|---|
-| admin@loop.demo | Admin | Everything, including adding people and changing roles |
-| analyst@loop.demo | Analyst | Add feedback, change status, run the AI tools |
-| viewer@loop.demo | Viewer | Look around, but change nothing |
+| admin@echoform.demo | Admin | Everything, including adding people and changing roles |
+| analyst@echoform.demo | Analyst | Add feedback, change status, run the AI tools |
+| viewer@echoform.demo | Viewer | Look around, but change nothing |
 
 The password for all three is `Demo1234!`. You can also create your own workspace on the sign up page.
 
@@ -28,7 +28,7 @@ The password for all three is `Demo1234!`. You can also create your own workspac
 
 ![The trends page, with two themes flagged as spiking](docs/screenshots/trends.png)
 
-![Ask LOOP answering a question and listing the feedback it used](docs/screenshots/ask.png)
+![Ask EchoForm answering a question and listing the feedback it used](docs/screenshots/ask.png)
 
 ![A Voice-of-Customer report](docs/screenshots/report.png)
 
@@ -51,7 +51,7 @@ Every new item is read by an AI model, which gives it a sentiment, a score from 
 
 The trends page compares each theme over the last 14 days with the 14 days before, and flags the ones that jumped. Click a theme to read the items inside it.
 
-Ask LOOP answers questions like "What are users saying about onboarding?". The answer comes only from your own feedback, and it lists every item it used. If the feedback does not cover the question, it says so.
+Ask EchoForm answers questions like "What are users saying about onboarding?". The answer comes only from your own feedback, and it lists every item it used. If the feedback does not cover the question, it says so.
 
 A report summarises a period: the top themes, how sentiment moved, a few real quotes, and suggested actions. Reports are saved, can be opened later, and print cleanly from the browser.
 
@@ -67,15 +67,15 @@ Roles are checked on the server. Hiding a button is not enough, because anyone c
 
 When feedback is added, the row is saved first and the request finishes. Then two separate steps run in the background. One classifies the item and the other stores a vector, which is a list of numbers that describes what the item means. If one step fails, the other still runs.
 
-Ask LOOP works in five steps. It turns the question into a vector, finds the 10 closest items in your workspace, and sends only those to the model. The model replies with the numbers of the items it used, from 1 to 10. The server turns those numbers back into real rows and throws away any number that is out of range. So the model cannot cite something it was never shown.
+Ask EchoForm works in five steps. It turns the question into a vector, finds the 10 closest items in your workspace, and sends only those to the model. The model replies with the numbers of the items it used, from 1 to 10. The server turns those numbers back into real rows and throws away any number that is out of range. So the model cannot cite something it was never shown.
 
-Reports work the other way round. Every figure is counted in SQL first. The model only writes the sentences around those figures, and any number in its text that is not in the statistics makes LOOP try again.
+Reports work the other way round. Every figure is counted in SQL first. The model only writes the sentences around those figures, and any number in its text that is not in the statistics makes EchoForm try again.
 
 ## Design
 
 The layout follows Chattermill, another customer feedback analysis product. Page titles are set in a serif. Panel titles are small capitals. An AI answer looks like a short report: your question in a bubble, a tinted "In short" summary, a bar showing how the cited feedback splits by sentiment with a net score, and a ranked table of the feedback behind it.
 
-The colours are LOOP's own. Pages sit on a warm cream background, content sits on white panels with thin borders, and type and main buttons are charcoal. Orange has one job. It marks what the AI model does: the buttons that send work to it, and the summary it writes.
+The colours are EchoForm's own. Pages sit on a warm cream background, content sits on white panels with thin borders, and type and main buttons are charcoal. Orange has one job. It marks what the AI model does: the buttons that send work to it, and the summary it writes.
 
 The interface was checked against Vercel's web interface guidelines. Every field has a label and a sensible autocomplete hint. Keyboard focus is always visible, and there is a skip to content link. Motion is turned off for people who ask their system to reduce it. On a phone, the filters fold behind a button and the inbox shows each item as a card.
 
@@ -100,8 +100,8 @@ The brief names the Claude API. This project uses Gemini instead because Gemini 
 You need Node 18 or newer, a PostgreSQL database with the `vector` and `pg_trgm` extensions (a free Neon database works), and a Gemini API key from Google AI Studio.
 
 ```bash
-git clone https://github.com/Rohit-Gahlawat/loop.git
-cd loop
+git clone https://github.com/Rohit-Gahlawat/echoform.git
+cd echoform
 npm install
 
 cp .env.example .env     # then fill in the values from the table below
@@ -117,7 +117,7 @@ The seed adds the feedback but leaves it untagged. To tag it, open the Trends pa
 npx tsx scripts/backfill-classification.ts
 ```
 
-To make Ask LOOP work, open the Ask LOOP page and press Build search index. On the free tier, tagging all 127 items takes two to three minutes, and building the index takes about a minute.
+To make Ask EchoForm work, open the Ask EchoForm page and press Build search index. On the free tier, tagging all 127 items takes two to three minutes, and building the index takes about a minute.
 
 ### Environment variables
 

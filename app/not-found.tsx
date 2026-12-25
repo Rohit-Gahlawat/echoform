@@ -15,7 +15,7 @@ export default function NotFound() {
         href="/"
         className="mt-6 inline-flex h-10 items-center rounded-lg bg-ink px-[18px] text-[15px] font-medium text-white hover:bg-ink-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
-        Go to LOOP
+        Go to EchoForm
       </Link>
     </main>
   );
